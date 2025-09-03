@@ -108,6 +108,7 @@ async def connect_local_browser(
     local_browser_launch_options: dict[str, Any],
     stagehand_instance: Any,
     logger: StagehandLogger,
+    existing_context: Optional[BrowserContext] = None,
 ) -> tuple[
     Optional[Browser], BrowserContext, StagehandContext, StagehandPage, Optional[Path]
 ]:
@@ -210,7 +211,11 @@ async def connect_local_browser(
 
         # Launch Context
         try:
-            context = await playwright.chromium.launch_persistent_context(
+            # If existing context is provided, don't launch a new context
+            if existing_context:
+                context = existing_context
+            else:
+                context = await playwright.chromium.launch_persistent_context(
                 str(user_data_dir),  # Needs to be string path
                 **launch_options,
             )

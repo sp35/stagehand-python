@@ -137,6 +137,7 @@ class Stagehand:
     def __init__(
         self,
         config: StagehandConfig = default_config,
+        existing_context: Optional[BrowserContext] = None,
         **config_overrides,
     ):
         """
@@ -158,6 +159,9 @@ class Stagehand:
             self.config = config.with_overrides(**overrides)
         else:
             self.config = config
+        
+        # Set existing context
+        self.existing_context = existing_context
 
         # Handle non-config parameters
         self.api_url = self.config.api_url
@@ -534,6 +538,7 @@ class Stagehand:
                     self.local_browser_launch_options,
                     self,
                     self.logger,
+                    self.existing_context,
                 )
                 self._playwright_page = self._page._page
 
